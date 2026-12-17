@@ -41,8 +41,9 @@ namespace BulkCrapUninstaller.Controls
             foreach (var panel in new[] { flowLayoutPanellabelInvalid, flowLayoutPanellabelOrphaned, flowLayoutPanellabelUnverified,
                                           flowLayoutPanellabelVerified, flowLayoutPanellabelWinFeature, flowLayoutPanellabelStoreApp })
             {
-                panel.ForeColor = Color.Black;
-                foreach (Control child in panel.Controls) child.ForeColor = Color.Black;
+                var text = ApplicationListColors.TextOn(panel.BackColor);
+                panel.ForeColor = text;
+                foreach (Control child in panel.Controls) child.ForeColor = text;
             }
         }
 

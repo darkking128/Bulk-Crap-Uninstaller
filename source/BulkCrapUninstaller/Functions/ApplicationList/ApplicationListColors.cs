@@ -19,6 +19,16 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             Color.FromArgb(unchecked((int) 0xff5189d3)), Color.FromArgb(unchecked((int)0xff91bfdb)),
             Color.FromArgb(unchecked((int)0xfffee090)), Color.FromArgb(unchecked((int) 0xffc9dade)));
 
+        // Desaturated dark tones of the Normal palette; all >= 7:1 against TextOn() white
+        public static ApplicationListColors Dark = new(
+            Color.FromArgb(0x1F, 0x4D, 0x2B), Color.FromArgb(0x1F, 0x3F, 0x63),
+            Color.FromArgb(0x3A, 0x3A, 0x3A), Color.FromArgb(0x6B, 0x33, 0x20),
+            Color.FromArgb(0x4A, 0x2F, 0x6B), Color.FromArgb(0x14, 0x59, 0x6B));
+
+        /// <summary>Readable text color (near-white or black) for the given background.</summary>
+        public static Color TextOn(Color background) =>
+            background.GetBrightness() > 0.5f ? Color.Black : Color.FromArgb(0xF0, 0xF0, 0xF0);
+
         public ApplicationListColors(Color verifiedColor, Color unverifiedColor, Color invalidColor,
             Color unregisteredColor, Color windowsFeatureColor, Color windowsStoreAppColor)
         {
