@@ -78,6 +78,7 @@ namespace BulkCrapUninstaller.Forms
             Application.DoEvents();
 
             InitializeComponent();
+            BulkCrapUninstaller.Functions.Tools.DarkTheme.ApplyIcons(this);
 
             // Setup settings
             _setMan = new SettingTools(Settings.Default.SettingBinder, this);
