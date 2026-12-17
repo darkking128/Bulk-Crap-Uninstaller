@@ -260,8 +260,6 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             header.SetBackColor(System.Drawing.Color.FromArgb(0x2B, 0x2B, 0x2B));
             header.Hot.BackColor = System.Drawing.Color.FromArgb(0x3A, 0x3A, 0x3A);
             list.HeaderFormatStyle = header;
-            BulkCrapUninstaller.Functions.Tools.DarkTheme.ApplyListTheme(list);
-
             list.HyperlinkStyle.Normal.ForeColor = System.Drawing.Color.FromArgb(0x6C, 0xB6, 0xFF);
             list.HyperlinkStyle.Visited.ForeColor = System.Drawing.Color.FromArgb(0xC5, 0x8A, 0xF8);
         }

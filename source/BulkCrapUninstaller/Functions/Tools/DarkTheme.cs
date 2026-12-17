@@ -1,6 +1,7 @@
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+using BrightIdeasSoftware;
 
 namespace BulkCrapUninstaller.Functions.Tools
 {
@@ -13,22 +14,31 @@ namespace BulkCrapUninstaller.Functions.Tools
         private static readonly Color Surface = Color.FromArgb(0x20, 0x20, 0x20);
         private static readonly Color Text = Color.FromArgb(0xF0, 0xF0, 0xF0);
 
+        private static readonly System.Collections.Generic.HashSet<Control> Seen = new();
+
         public static void Apply(Control root)
         {
             if (!Application.IsDarkModeEnabled) return;
             Recolor(root);
         }
 
-        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
-        private static extern int SetWindowTheme(IntPtr hwnd, string subAppName, string subIdList);
-
-        /// <summary>Native dark list theme: light group headers (letters) and dark scrollbars.</summary>
-        public static void ApplyListTheme(Control list)
+        /// <summary>Recolor every form (and controls added later) once; call after SetColorMode.</summary>
+        public static void Install()
         {
             if (!Application.IsDarkModeEnabled) return;
-            void Set() => SetWindowTheme(list.Handle, "DarkMode_Explorer", null);
-            if (list.IsHandleCreated) Set();
-            list.HandleCreated += (_, _) => Set();
+            var timer = new Timer { Interval = 250 };
+            timer.Tick += (_, _) =>
+            {
+                foreach (Form f in Application.OpenForms)
+                    if (Seen.Add(f)) { Recolor(f); Watch(f); }
+            };
+            timer.Start();
+        }
+
+        private static void Watch(Control c)
+        {
+            c.ControlAdded += (_, e) => { Recolor(e.Control); Watch(e.Control); };
+            foreach (Control child in c.Controls) Watch(child);
         }
 
         /// <summary>Only lighten dark toolbar/menu icons, leave backgrounds alone.</summary>
@@ -42,10 +52,26 @@ namespace BulkCrapUninstaller.Functions.Tools
         private static void Recolor(Control c)
         {
             var back = c.BackColor.ToArgb();
-            if (back == Color.White.ToArgb() || back == SystemColors.ControlLightLight.ToArgb())
+            if (back == Color.White.ToArgb() || back == SystemColors.ControlLightLight.ToArgb() || back == SystemColors.Window.ToArgb())
             {
                 c.BackColor = Surface;
                 c.ForeColor = Text;
+            }
+            else if (c is not ObjectListView && c.ForeColor.GetBrightness() < 0.4f && c.BackColor.GetBrightness() < 0.4f)
+            {
+                c.ForeColor = Text; // dark text left over on a dark background
+            }
+
+            if (c is ObjectListView olv)
+            {
+                var header = new HeaderFormatStyle();
+                header.SetForeColor(Color.FromArgb(0xD0, 0xD0, 0xD0));
+                header.SetBackColor(Color.FromArgb(0x2B, 0x2B, 0x2B));
+                header.Hot.BackColor = Color.FromArgb(0x3A, 0x3A, 0x3A);
+                olv.HeaderFormatStyle = header;
+                olv.HyperlinkStyle.Normal.ForeColor = Color.FromArgb(0x6C, 0xB6, 0xFF);
+                olv.HyperlinkStyle.Visited.ForeColor = Color.FromArgb(0xC5, 0x8A, 0xF8);
+                olv.GridLines = false; // native grid lines are bright white
             }
 
             if (c is LinkLabel link)
