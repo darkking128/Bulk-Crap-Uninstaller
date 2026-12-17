@@ -19,6 +19,18 @@ namespace BulkCrapUninstaller.Functions.Tools
             Recolor(root);
         }
 
+        [System.Runtime.InteropServices.DllImport("uxtheme.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        private static extern int SetWindowTheme(IntPtr hwnd, string subAppName, string subIdList);
+
+        /// <summary>Native dark list theme: light group headers (letters) and dark scrollbars.</summary>
+        public static void ApplyListTheme(Control list)
+        {
+            if (!Application.IsDarkModeEnabled) return;
+            void Set() => SetWindowTheme(list.Handle, "DarkMode_Explorer", null);
+            if (list.IsHandleCreated) Set();
+            list.HandleCreated += (_, _) => Set();
+        }
+
         /// <summary>Only lighten dark toolbar/menu icons, leave backgrounds alone.</summary>
         public static void ApplyIcons(Control root)
         {
