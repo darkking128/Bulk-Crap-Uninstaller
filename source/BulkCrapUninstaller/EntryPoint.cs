@@ -49,6 +49,8 @@ namespace BulkCrapUninstaller
                 {
                     Application.SetCompatibleTextRenderingDefault(false);
                     Application.EnableVisualStyles();
+                    // Follow the Windows dark/light setting (experimental WinForms dark mode)
+                    Application.SetColorMode(SystemColorMode.System);
 
                     _mutex = new Mutex(true, MUTEX_NAME, out var createdNew);
                     if (!createdNew)
