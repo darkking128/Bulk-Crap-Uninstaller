@@ -15,6 +15,7 @@ namespace BulkCrapUninstaller.Forms
         private NewsPopup()
         {
             InitializeComponent();
+            BulkCrapUninstaller.Functions.Tools.DarkTheme.Apply(this);
 
             if (DesignMode) return;
 

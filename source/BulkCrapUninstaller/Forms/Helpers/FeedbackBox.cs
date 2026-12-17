@@ -32,6 +32,7 @@ namespace BulkCrapUninstaller.Forms
         private FeedbackBox()
         {
             InitializeComponent();
+            BulkCrapUninstaller.Functions.Tools.DarkTheme.Apply(this);
 
             if (DesignMode) return;
 

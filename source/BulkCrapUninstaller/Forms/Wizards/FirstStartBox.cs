@@ -25,6 +25,7 @@ namespace BulkCrapUninstaller.Forms
         public FirstStartBox(bool canExit)
         {
             InitializeComponent();
+            BulkCrapUninstaller.Functions.Tools.DarkTheme.Apply(this);
 
             if (DesignMode) return;
 
