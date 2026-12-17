@@ -100,7 +100,8 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
                         : Colors.UnverifiedColor;
             }
 
-            return Color.White;
+            // plain white would glare in dark mode
+            return System.Windows.Forms.Application.IsDarkModeEnabled ? Color.FromArgb(0x8A, 0x8A, 0x8A) : Color.White;
         }
     }
 }

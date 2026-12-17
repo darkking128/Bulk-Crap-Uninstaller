@@ -246,7 +246,23 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
 
             _reference.uninstallerObjectListView.FormatRow += UninstallerObjectListView_FormatRow;
 
+            if (System.Windows.Forms.Application.IsDarkModeEnabled)
+                ApplyDarkListStyle(_reference.uninstallerObjectListView);
+
             _listView.ListView.AfterSorting += (x, y) => { AfterFiltering?.Invoke(x, y); };
+        }
+
+        // Header and link colors are hard-coded by ObjectListView (dark gray header text, Color.Blue links)
+        private static void ApplyDarkListStyle(BrightIdeasSoftware.ObjectListView list)
+        {
+            var header = new BrightIdeasSoftware.HeaderFormatStyle();
+            header.SetForeColor(System.Drawing.Color.FromArgb(0xD0, 0xD0, 0xD0));
+            header.SetBackColor(System.Drawing.Color.FromArgb(0x2B, 0x2B, 0x2B));
+            header.Hot.BackColor = System.Drawing.Color.FromArgb(0x3A, 0x3A, 0x3A);
+            list.HeaderFormatStyle = header;
+
+            list.HyperlinkStyle.Normal.ForeColor = System.Drawing.Color.FromArgb(0x6C, 0xB6, 0xFF);
+            list.HyperlinkStyle.Visited.ForeColor = System.Drawing.Color.FromArgb(0xC5, 0x8A, 0xF8);
         }
 
         private void UninstallerObjectListView_FormatRow(object sender, FormatRowEventArgs e)
