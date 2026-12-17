@@ -255,7 +255,10 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
 
             var color = ApplicationListConstants.GetApplicationBackColor(entry);
             if (!color.IsEmpty)
+            {
                 e.Item.BackColor = color;
+                e.Item.ForeColor = System.Drawing.Color.Black; // row colors are pastel, dark mode would make text white
+            }
         }
 
         public void UpdateColumnFiltering(bool anyUninstallers)

@@ -36,6 +36,14 @@ namespace BulkCrapUninstaller.Controls
             flowLayoutPanellabelVerified.BackColor = ApplicationListConstants.Colors.VerifiedColor;
             flowLayoutPanellabelWinFeature.BackColor = ApplicationListConstants.Colors.WindowsFeatureColor;
             flowLayoutPanellabelStoreApp.BackColor = ApplicationListConstants.Colors.WindowsStoreAppColor;
+
+            // pastel backgrounds need dark text in dark mode
+            foreach (var panel in new[] { flowLayoutPanellabelInvalid, flowLayoutPanellabelOrphaned, flowLayoutPanellabelUnverified,
+                                          flowLayoutPanellabelVerified, flowLayoutPanellabelWinFeature, flowLayoutPanellabelStoreApp })
+            {
+                panel.ForeColor = Color.Black;
+                foreach (Control child in panel.Controls) child.ForeColor = Color.Black;
+            }
         }
 
         [Browsable(false), EditorBrowsable(EditorBrowsableState.Never)]
