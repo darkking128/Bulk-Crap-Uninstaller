@@ -30,14 +30,21 @@ namespace BulkCrapUninstaller.Functions.Tools
             timer.Tick += (_, _) =>
             {
                 foreach (Form f in Application.OpenForms)
-                    if (Seen.Add(f)) { Recolor(f); Watch(f); }
+                    if (Seen.Add(f)) Safe(() => { Recolor(f); Watch(f); });
             };
             timer.Start();
         }
 
+        // shortcut: theming is cosmetic, so a failure is swallowed instead of crashing the app; log it if this ever hides a real bug
+        private static void Safe(Action action)
+        {
+            try { action(); }
+            catch (Exception) { }
+        }
+
         private static void Watch(Control c)
         {
-            c.ControlAdded += (_, e) => { Recolor(e.Control); Watch(e.Control); };
+            c.ControlAdded += (_, e) => Safe(() => { Recolor(e.Control); Watch(e.Control); });
             foreach (Control child in c.Controls) Watch(child);
         }
 
@@ -69,8 +76,9 @@ namespace BulkCrapUninstaller.Functions.Tools
                 header.SetBackColor(Color.FromArgb(0x2B, 0x2B, 0x2B));
                 header.Hot.BackColor = Color.FromArgb(0x3A, 0x3A, 0x3A);
                 olv.HeaderFormatStyle = header;
-                olv.HyperlinkStyle.Normal.ForeColor = Color.FromArgb(0x6C, 0xB6, 0xFF);
-                olv.HyperlinkStyle.Visited.ForeColor = Color.FromArgb(0xC5, 0x8A, 0xF8);
+                var links = olv.HyperlinkStyle ??= new HyperlinkStyle(); // null on lists that never set one
+                links.Normal.ForeColor = Color.FromArgb(0x6C, 0xB6, 0xFF);
+                links.Visited.ForeColor = Color.FromArgb(0xC5, 0x8A, 0xF8);
                 olv.GridLines = false; // native grid lines are bright white
             }
 
