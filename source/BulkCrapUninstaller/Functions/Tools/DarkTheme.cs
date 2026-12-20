@@ -58,6 +58,13 @@ namespace BulkCrapUninstaller.Functions.Tools
 
         private static void Recolor(Control c)
         {
+            if (c is TabPage page)
+            {
+                page.UseVisualStyleBackColor = false; // themed page face is white and ignores BackColor
+                page.BackColor = Surface;
+                page.ForeColor = Text;
+            }
+
             var back = c.BackColor.ToArgb();
             if (back == Color.White.ToArgb() || back == SystemColors.ControlLightLight.ToArgb() || back == SystemColors.Window.ToArgb())
             {
